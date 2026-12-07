@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Split compare for MCSR Ranked</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>Split compare</h1>
+  <p class="sub">Two MCSR Ranked players, run split by split.</p>
+</header>
+
+<main>
+  <form id="form" class="picker" autocomplete="off">
+    <label class="field p1">
+      <span>Player 1</span>
+      <input id="p1" name="p1" required maxlength="64" spellcheck="false">
+    </label>
+    <label class="field p2">
+      <span>Player 2</span>
+      <input id="p2" name="p2" required maxlength="64" spellcheck="false">
+    </label>
+    <label class="field small">
+      <span>Recent matches</span>
+      <input id="matches" name="matches" type="number" min="1" max="100" value="50">
+    </label>
+    <label class="check">
+      <input id="skip" type="checkbox"> Skip matches this player forfeited
+    </label>
+    <button id="go" type="submit">Compare players</button>
+  </form>
+
+  <section id="suggest" class="suggest" aria-labelledby="suggest-title">
+    <div class="suggest-head">
+      <h2 id="suggest-title">Need a name?</h2>
+      <button type="button" id="shuffle" class="ghost">Shuffle</button>
+    </div>
+    <p id="suggest-hint" class="hint">Loading players from the leaderboard.</p>
+    <ul id="suggest-list" class="chips"></ul>
+  </section>
+
+  <p id="offline" class="notice" hidden></p>
+  <p id="status" class="status" role="status" aria-live="polite"></p>
+
+  <section id="results" hidden>
+    <div class="head">
+      <h2 id="title"></h2>
+      <fieldset class="stat">
+        <legend class="sr">Statistic</legend>
+        <label><input type="radio" name="stat" value="mean" checked> Mean</label>
+        <label><input type="radio" name="stat" value="median"> Median</label>
+      </fieldset>
+    </div>
+    <p id="meta" class="meta"></p>
+    <p id="h2h" class="h2h" hidden></p>
+
+    <h3>Split times</h3>
+    <p class="hint">Bars are scaled within each row. Shorter is faster.</p>
+    <div id="splits" class="ladder"></div>
+    <p id="note" class="meta"></p>
+
+    <h3>Where the deaths happen</h3>
+    <p class="hint">Number of deaths in each split, in the order a run moves through the game. Both players share one scale. Deliberate spawn-point resets are not counted.</p>
+    <div id="deaths" class="deaths"></div>
+    <p id="deathnote" class="meta"></p>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
