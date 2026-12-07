@@ -195,5 +195,4 @@ sample/        bundled offline dataset
 
 ## Notes on how this was built
 
-This project was developed with an AI coding assistant (Claude) through a chat conversation, which is
-included with the submission.
+This section of the README is the only portion of the entire project that has been written by Garrett Payne instead of Claude, and here's why. This project was developed exclusively by an AI coding assistant (Claude) through a chat conversation for Garrett's CSCE 120 Honors Project. The assignment was to use *only* AI coding assistants to develop a substantial software project written in Go, without restriction on subject matter. 
